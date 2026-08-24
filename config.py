@@ -31,6 +31,7 @@ def strip_comments(text: str) -> str:
 
 
 def validate_file(param: dict[str, Any]) -> GameConfig:
+    """Verifie si le contenue du fichier JSON et complet et valide"""
     conf = GameConfig()
     if "lives" in param:
         value = param["lives"]
@@ -109,6 +110,7 @@ def validate_file(param: dict[str, Any]) -> GameConfig:
 
 
 def load_config(path: str) -> GameConfig:
+    """Renvoie un objet avec toute les valeurs verifier de JSON"""width, height), entry_cell=(0, 0), exit_cell=(-1, -1), perfect=False, seed=seed)
     try:
         with open(path, "r", encoding="utf-8") as f:
             contenue = f.read()
