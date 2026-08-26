@@ -1,6 +1,7 @@
 from mazegenerator import MazeGenerator
 from dataclasses import dataclass
 
+
 @dataclass
 class Maze:
     player_spawn: tuple[int, int]
@@ -17,7 +18,7 @@ def generate_maze(width: int, height: int, seed: int) -> Maze:
         m = MazeGenerator(size=(width, height), entry_cell=(0, 0),
                           exit_cell=(-1, -1), perfect=False, seed=seed)
     except Exception as e:
-        raise MazeGenerationError(f"Erreur generation") from e
+        raise MazeGenerationError("Erreur generation") from e
     center_x = width // 2
     center_y = height // 2
     player_spawn: tuple[int, int] = (center_x, center_y)

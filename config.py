@@ -2,20 +2,23 @@ from dataclasses import dataclass, field
 import json
 from typing import Any
 
+
 class ConfigError(Exception):
     pass
 
+
 @dataclass
 class GameConfig:
-      lives: int = 3
-      seed: int = 42
-      highscore_filename: str = "highscores.json"
-      pacgum: int = 42
-      point_per_pacgum: int = 10
-      point_per_super_pacgum: int = 50
-      point_per_ghost: int = 200
-      level_max: int = 90
-      levels: list[dict[str, int]] = field(default_factory=lambda: [{"width": 21, "height": 21}])
+    lives: int = 3
+    seed: int = 42
+    highscore_filename: str = "highscores.json"
+    pacgum: int = 42
+    point_per_pacgum: int = 10
+    point_per_super_pacgum: int = 50
+    point_per_ghost: int = 200
+    level_max: int = 90
+    levels: list[dict[str, int]] = field(default_factory=lambda:
+                                         [{"width": 21, "height": 21}])
 
 
 def strip_comments(text: str) -> str:
@@ -23,10 +26,10 @@ def strip_comments(text: str) -> str:
     line: list[str] = text.splitlines()
     res: list[str] = []
     for i in line:
-            if i.strip().startswith("#"):
-                  pass
-            else:
-                  res.append(i)
+        if i.strip().startswith("#"):
+            pass
+        else:
+            res.append(i)
     return "\n".join(res)
 
 
@@ -95,8 +98,8 @@ def validate_file(param: dict[str, Any]) -> GameConfig:
             valid: bool = True
             for lvl in value:
                 if (isinstance(lvl, dict) and "width" in lvl and
-                isinstance(lvl["width"], int) and lvl["width"] > 0 and
-                isinstance(lvl["height"], int) and lvl["height"] > 0):
+                    isinstance(lvl["width"], int) and lvl["width"] > 0 and
+                   isinstance(lvl["height"], int) and lvl["height"] > 0):
                     pass
                 else:
                     valid = False
@@ -108,9 +111,8 @@ def validate_file(param: dict[str, Any]) -> GameConfig:
     return conf
 
 
-
 def load_config(path: str) -> GameConfig:
-    """Renvoie un objet avec toute les valeurs verifier de JSON"""width, height), entry_cell=(0, 0), exit_cell=(-1, -1), perfect=False, seed=seed)
+    """Renvoie un objet avec toute les valeurs verifier de JSON"""
     try:
         with open(path, "r", encoding="utf-8") as f:
             contenue = f.read()

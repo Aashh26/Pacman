@@ -16,7 +16,7 @@ class HighscoreTable:
     def load(self) -> None:
         """Lire les score deja present dans le fichier JSON"""
         try:
-            with open (self.filepath, "r", encoding="utf-8") as f:
+            with open(self.filepath, "r", encoding="utf-8") as f:
                 data = json.load(f)
             for i in data:
                 entry = HighscoreEntry(**i)
