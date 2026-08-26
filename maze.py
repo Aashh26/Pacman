@@ -27,3 +27,12 @@ def generate_maze(width: int, height: int, seed: int) -> Maze:
                                            (max_x, max_y)]
     value = Maze(player_spawn, ghost_spawns, m.maze)
     return value
+
+
+def get_pacgum_position(grid: list[list[int]]) -> list[tuple[int, int]]:
+    pos: list[tuple[int, int]] = []
+    for y, row in enumerate(grid):
+        for x, cell in enumerate(row):
+            if cell != 15:
+                pos.append((x, y))
+    return pos
