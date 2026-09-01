@@ -21,6 +21,45 @@ class Action(Enum):
     MOVE_RIGHT = auto()
 
 
+class GhostId(Enum):
+    BLINKY = auto()
+    PINKY = auto()
+    INKY = auto()
+    CLYDE = auto()
+
+
+class GhostState(Enum):
+    NORMAL = auto()
+    EATEN = auto()
+    EDIBLE = auto()
+    EDIBLE_ENDING = auto()
+
+
+@dataclass
+class Ghost:
+    identity: GhostId
+    direction: Action
+    x: float = 0
+    y: float = 0
+    state: GhostState = GhostState.NORMAL
+    speed: float = 5.0
+
+    def update(self, direction: Action, dt: float, grid: list[list[int]]) -> None:
+        self.direction = direction
+        current_x = int(self.x)
+        current_y = int(self.y)
+        distance = self.speed * dt
+        if can_move(grid, current_x, current_y, self.direction):
+            if self.direction == Action.MOVE_UP:
+                self.y -= distance
+            elif self.direction == Action.MOVE_DOWN:
+                self.y += distance
+            elif self.direction == Action.MOVE_LEFT:
+                self.x -= distance
+            elif self.direction == Action.MOVE_RIGHT:
+                self.x += distance
+
+
 @dataclass
 class Player:
     x: float = 0
@@ -62,13 +101,18 @@ def generate_maze(width: int, height: int, seed: int) -> Maze:
     return value
 
 
-def get_pacgum_position(grid: list[list[int]]) -> list[tuple[int, int]]:
-    pos: list[tuple[int, int]] = []
+def get_pacgum_position(grid: list[list[int]]) -> set[tuple[int, int]]:
+    pos: set[tuple[int, int]] = set()
     for y, row in enumerate(grid):
         for x, cell in enumerate(row):
             if cell != 15:
-                pos.append((x, y))
+                pos.add((x, y))
     return pos
+
+
+def delet_pacgum(pos: set[tuple[int, int]], joueur: tuple[int, int]) -> None:
+    if joueur in pos:
+        pos.remove(joueur)
 
 
 def can_move(grid: list[list[int]], x: int, y: int, direction: Action) -> bool:
