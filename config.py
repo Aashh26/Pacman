@@ -16,7 +16,7 @@ class GameConfig:
     point_per_pacgum: int = 10
     point_per_super_pacgum: int = 50
     point_per_ghost: int = 200
-    level_max: int = 90
+    level_max_time: int = 90
     levels: list[dict[str, int]] = field(default_factory=lambda:
                                          [{"width": 21, "height": 21}])
 
@@ -88,10 +88,10 @@ def validate_file(param: dict[str, Any]) -> GameConfig:
     if "level_max" in param:
         value = param["level_max"]
         if isinstance(value, int) and value > 0:
-            conf.level_max = value
+            conf.level_max_time = value
         else:
             print(f"Config warning: invalid 'lives' value {value!r},"
-                  f"using default {conf.level_max}")
+                  f"using default {conf.level_max_time}")
     if "levels" in param:
         value = param["levels"]
         if isinstance(value, list) and len(value) > 0:

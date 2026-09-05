@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from maze import get_pacgum_position, Maze
 
@@ -17,7 +17,7 @@ class ScoreBoard:
     time: float = 90.0
     total_levels: int = 10
     pacgums_remaining: int = 0
-    super_pacgums_remaining: set[tuple[int, int]] = set()
+    super_pacgums_remaining: set[tuple[int, int]] = field(default_factory=set)
 
     def add_pacgum(self, points: int) -> int:
         self.score_actual += points
@@ -40,7 +40,7 @@ class ScoreBoard:
         self.super_pacgums_remaining = set(maze.ghost_spawns)
         self.levels_index += 1
         self.time = max_time
-        self.pacgums_remaining = len(get_pacgum_position(maze.grid))
+        self.pacgums_remaining = len(get_pacgum_position(maze.grid, maze.ghost_spawns))
 
     def tick(self, dt: float) -> None:
         self.time -= dt
